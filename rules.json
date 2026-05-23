@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "X-Forwarded-For", "operation": "remove" },
+        { "header": "X-Real-IP", "operation": "set", "value": "118.70.128.25" },
+        { "header": "True-Client-IP", "operation": "set", "value": "118.70.128.25" },
+        { "header": "X-Originating-IP", "operation": "set", "value": "118.70.128.25" },
+        { "header": "X-Remote-IP", "operation": "set", "value": "118.70.128.25" },
+        { "header": "Referer", "operation": "remove" },
+        { "header": "User-Agent", "operation": "set", "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36" }
+      ]
+    },
+    "condition": { 
+      "urlFilter": "*", 
+      "resourceTypes": ["main_frame", "sub_frame", "xmlhttprequest", "script"],
+      "excludedResourceTypes": ["image", "media", "font"] 
+    }
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "SECURITY-EYE VPN",
+  "version": "31.1",
+  "description": "Hệ thống Mắt thần Bảo mật & VPN Ẩn danh cấp độ cao nhất.",
+  "permissions": [
+    "proxy",
+    "storage",
+    "declarativeNetRequest",
+    "privacy",
+    "browsingData",
+    "scripting",
+    "tabs",
+    "sidePanel",
+    "alarms"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "icons": {
+    "16": "security_eye_logo.png",
+    "48": "security_eye_logo.png",
+    "128": "security_eye_logo.png"
+  },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": {
+    "default_icon": "security_eye_logo.png",
+    "default_title": "SECURITY-EYE VPN"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["inject.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [{
+      "id": "ruleset_stealth",
+      "enabled": false,
+      "path": "rules.json"
+    }]
+  }
+}

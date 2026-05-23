@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Security-Eye Titan Panel</title>
+  <!-- Nhập font chữ Outfit cực đẹp từ Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #00f2ff;
+      --primary-glow: rgba(0, 242, 255, 0.4);
+      --bg: #0a0c12;
+      --card: #121620;
+      --card-border: #1f2738;
+      --text: #e2e8f0;
+      --text-muted: #718096;
+      --danger: #ff3e3e;
+      --danger-glow: rgba(255, 62, 62, 0.4);
+      --success: #00f59b;
+      --success-glow: rgba(0, 245, 155, 0.4);
+    }
+    
+    * {
+      box-sizing: border-box;
+      font-family: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+    }
+    
+    body {
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 15px;
+      overflow-x: hidden;
+    }
+    
+    /* Giao diện Header phát sáng */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 12px;
+    }
+    
+    .logo-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .logo-img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px var(--primary-glow);
+      border: 1.5px solid var(--primary);
+    }
+    
+    .logo-title {
+      font-weight: 900;
+      font-size: 17px;
+      letter-spacing: 0.5px;
+    }
+    
+    .logo-vpn-badge {
+      color: var(--primary);
+      text-shadow: 0 0 10px var(--primary-glow);
+    }
+
+    .badge-ver {
+      background: rgba(0, 242, 255, 0.1);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+    
+    /* Section Title */
+    .section-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 1.5px;
+      margin: 22px 0 12px 0;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    /* Card Glassmorphism */
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid var(--card-border);
+      margin-bottom: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card:hover {
+      border-color: rgba(0, 242, 255, 0.2);
+      box-shadow: 0 8px 32px rgba(0, 242, 255, 0.05);
+    }
+    
+    /* Thiết lập Form Control */
+    .form-group {
+      margin-bottom: 12px;
+    }
+    
+    .form-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 5px;
+      display: block;
+    }
+    
+    .select-input, .text-input {
+      width: 100%;
+      background: #06080d;
+      border: 1px solid var(--card-border);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      outline: none;
+      transition: 0.2s;
+    }
+    
+    .select-input:focus, .text-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 8px rgba(0, 242, 255, 0.2);
+    }
+    
+    textarea.text-input {
+      height: 70px;
+      resize: none;
+      font-family: monospace;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+    
+    /* Thiết kế Nút kích hoạt */
+    .btn {
+      background: linear-gradient(135deg, #00f2ff 0%, #0066ff 100%);
+      border: none;
+      color: #030712;
+      padding: 13px;
+      width: 100%;
+      border-radius: 9px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 242, 255, 0.2);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .btn:hover {
+      filter: brightness(1.15);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 242, 255, 0.35);
+    }
+    
+    .btn:active {
+      transform: translateY(0);
+    }
+    
+    .btn-danger {
+      background: linear-gradient(135deg, #ff3e3e 0%, #b30000 100%) !important;
+      color: white !important;
+      box-shadow: 0 4px 15px rgba(255, 62, 62, 0.2) !important;
+    }
+    
+    .btn-danger:hover {
+      box-shadow: 0 6px 20px rgba(255, 62, 62, 0.35) !important;
+    }
+    
+    /* Hiển thị đếm ngược IP xoay vòng */
+    .timer-container {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 8px;
+      background: rgba(0, 242, 255, 0.03);
+      border: 1px dashed rgba(0, 242, 255, 0.15);
+      border-radius: 8px;
+    }
+    
+    .timer-label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    
+    .timer-countdown {
+      font-family: monospace;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--primary);
+      text-shadow: 0 0 8px var(--primary-glow);
+    }
+    
+    /* Box Hiển thị IP */
+    .ip-display-box {
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: #07090e;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      text-align: center;
+    }
+    
+    .ip-title {
+      font-size: 9px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    
+    .ip-value {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    
+    .ip-flag {
+      font-size: 15px;
+    }
+    
+    /* Titan Stats Grid */
+    .stats-grid {
+      margin-top: 15px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      border-top: 1px solid var(--card-border);
+      padding-top: 12px;
+    }
+    
+    .stat-item {
+      text-align: center;
+    }
+    
+    .stat-val {
+      font-size: 14px;
+      font-weight: 800;
+    }
+    
+    .stat-lbl {
+      font-size: 8px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+    
+    /* Website Trust Result Box */
+    #trust-result-box {
+      display: none;
+      margin-top: 15px;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 242, 255, 0.15);
+      background: rgba(0, 242, 255, 0.01);
+    }
+    
+    .trust-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    
+    #trust-badge {
+      font-size: 22px;
+    }
+    
+    #trust-percentage {
+      font-size: 17px;
+      font-weight: 900;
+    }
+    
+    .meter-container {
+      width: 100%;
+      height: 6px;
+      background: #080a0f;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 10px 0;
+      border: 1px solid #141926;
+    }
+    
+    #trust-meter-bar {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #00f59b, #00f2ff);
+      transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    #trust-verdict {
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    
+    #trust-reason {
+      font-size: 10px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    
+    @keyframes pulse {
+      0% { opacity: 0.6; }
+      50% { opacity: 1; text-shadow: 0 0 10px var(--primary-glow); }
+      100% { opacity: 0.6; }
+    }
+    
+    .scanning-text {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      animation: pulse 1.5s infinite;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-box">
+      <img src="security_eye_logo.png" class="logo-img">
+      <div>
+        <div class="logo-title">SECURITY-EYE <span class="logo-vpn-badge">VPN</span></div>
+        <span class="badge-ver">v48.0 Stealth</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: STEALTH PROXY & ROTATION -->
+  <div class="section-title"><span>🕶️</span> Stealth & Global Proxy</div>
+  <div class="card">
+    <!-- Chọn chế độ hoạt động -->
+    <div class="form-group">
+      <label class="form-label" for="proxy-mode">Chế độ kết nối</label>
+      <select id="proxy-mode" class="select-input">
+        <option value="tor">Tor Browser (127.0.0.1:9150)</option>
+        <option value="rotating">Danh sách Proxy Xoay vòng</option>
+      </select>
+    </div>
+
+    <!-- Cấu hình nâng cao cho Proxy xoay vòng (Sẽ ẩn/hiện động) -->
+    <div id="rotating-config-group" style="display: none;">
+      <div class="form-group">
+        <label class="form-label" for="proxy-list">Danh sách Proxy (SOCKS5/HTTP - mỗi dòng 1 proxy)</label>
+        <textarea id="proxy-list" class="text-input" placeholder="socks5://185.220.101.5:9050&#10;http://45.77.40.10:8080&#10;socks5://192.168.1.100:1080"></textarea>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" for="rotate-interval">Chu kỳ xoay vòng IP</label>
+        <select id="rotate-interval" class="select-input">
+          <option value="1">1 phút (Test nhanh)</option>
+          <option value="5">5 phút</option>
+          <option value="10" selected>10 phút (Khuyên dùng)</option>
+          <option value="30">30 phút</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Nút Toggle VPN -->
+    <button class="btn" id="btn-vpn-toggle">Connect to Secure Tunnel</button>
+    
+    <!-- Bộ đếm ngược chuyển IP -->
+    <div class="timer-container" id="proxy-timer-container">
+      <span class="timer-label">🔄 Xoay IP tiếp theo:</span>
+      <span class="timer-countdown" id="lbl-timer-countdown">09:59</span>
+    </div>
+
+    <!-- Box hiển thị IP hiện tại -->
+    <div class="ip-display-box">
+      <div class="ip-title">Địa chỉ IP hoạt động</div>
+      <div class="ip-value" id="current-ip-display">
+        <span class="ip-flag">🛡️</span>
+        <span id="ip-text">Chưa kết nối</span>
+      </div>
+    </div>
+    
+    <!-- Titan Defense Stats -->
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-val" id="stat-blocked" style="color: var(--primary);">0</div>
+        <div class="stat-lbl">Blocked</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val" id="stat-shield" style="color: var(--success);">100%</div>
+        <div class="stat-lbl">Shield</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val" style="color: var(--danger);">TITAN</div>
+        <div class="stat-lbl">Mode</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: WEBSITE TRUST SCANNER -->
+  <div class="section-title"><span>🛡️</span> Website Trust Scanner</div>
+  <div class="card">
+    <div style="font-size:10px; color: var(--text-muted); margin-bottom:12px; text-align:center; line-height:1.4;">
+      Phân tích sâu mã nguồn, chứng chỉ SSL và kiểm tra chéo các dấu hiệu giả mạo thương hiệu lừa đảo.
+    </div>
+    <button class="btn" id="btn-verify-trust">Verify Website Identity</button>
+    
+    <div id="trust-loading-box" style="display:none; text-align:center; padding:15px;">
+      <div class="scanning-text">🔍 ĐANG PHÂN TÍCH CHUYÊN SÂU...</div>
+    </div>
+
+    <div id="trust-result-box">
+      <div class="trust-header">
+        <div id="trust-badge">🛡️</div>
+        <div id="trust-percentage" style="color: var(--primary);">100% SAFE</div>
+      </div>
+      
+      <div class="meter-container">
+        <div id="trust-meter-bar"></div>
+      </div>
+
+      <div id="trust-verdict">XÁC MINH AN TOÀN</div>
+      <div id="trust-reason">Trang web này đã được hệ thống xác thực an toàn.</div>
+    </div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
